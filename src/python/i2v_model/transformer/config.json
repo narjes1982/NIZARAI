@@ -1,0 +1,5 @@
+{
+  "_class_name": "ModelMixin",
+  "in_channels": 16,
+  "out_channels": 16
+}

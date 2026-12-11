@@ -1,0 +1,68 @@
+{
+    "$schema":  "https://schema.tauri.app/config/2",
+    "productName":  "NIZARAI",
+    "version":  "1.0.0",
+    "identifier":  "com.nizarai.app",
+    "build":  {
+                  "frontendDist":  "./dist",
+                  "devUrl":  "http://localhost:1420",
+                  "beforeDevCommand":  "npm run dev:frontend",
+                  "beforeBuildCommand":  "npm run build:frontend"
+              },
+    "app":  {
+                "windows":  [
+                                {
+                                    "title":  "NIZARAI - Local AI Studio",
+                                    "width":  1400,
+                                    "height":  900,
+                                    "minWidth":  1200,
+                                    "minHeight":  800,
+                                    "resizable":  true,
+                                    "fullscreen":  false,
+                                    "center":  true,
+                                    "decorations":  true,
+                                    "visible":  true
+                                }
+                            ],
+                "security":  {
+                                 "csp":  "default-src \u0027self\u0027 data: blob:; script-src \u0027self\u0027 \u0027unsafe-inline\u0027 \u0027unsafe-eval\u0027; style-src \u0027self\u0027 \u0027unsafe-inline\u0027; img-src \u0027self\u0027 data: blob:; connect-src \u0027self\u0027 http://localhost:* ws://localhost:*;",
+                                 "assetProtocol":  {
+                                                       "enable":  true,
+                                                       "scope":  [
+                                                                     "$APPDATA/outputs/**"
+                                                                 ]
+                                                   }
+                             }
+            },
+    "bundle":  {
+                   "active":  true,
+                   "targets":  "all",
+                   "icon":  [
+                                "icons/32x32.png",
+                                "icons/128x128.png",
+                                "icons/128x128@2x.png",
+                                "icons/icon.icns",
+                                "icons/icon.ico"
+                            ],
+                   "windows":  {
+                                   "webviewInstallMode":  {
+                                                              "type":  "downloadBootstrapper"
+                                                          },
+                                   "allowDowngrades":  false
+                               },
+                   "resources":  {
+                                     "../python/generation.py":  "python/generation.py",
+                                     "../python/image_processing.py":  "python/image_processing.py",
+                                     "../python/model_loader.py":  "python/model_loader.py",
+                                     "../python/requirements.txt":  "python/requirements.txt",
+                                     "../python/rpc_server.py":  "python/rpc_server.py",
+                                     "../python/video_rendering.py":  "python/video_rendering.py",
+                                     "../python/utils.py":  "python/utils.py"
+                                 }
+               },
+    "plugins":  {
+                    "shell":  {
+                                  "open":  true
+                              }
+                }
+}

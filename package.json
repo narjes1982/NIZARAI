@@ -1,0 +1,24 @@
+﻿{
+    "name":  "nizarai",
+    "version":  "1.0.0",
+    "description":  "NIZARAI - Professional Local AI Image \u0026 Video Studio",
+    "private":  true,
+    "scripts":  {
+                    "dev":  "concurrently \"npm run dev:frontend\" \"cargo tauri dev\"",
+                    "dev:frontend":  "npm --prefix src/frontend run dev",
+                    "build":  "npm run build:frontend \u0026\u0026 npm run build:tauri",
+                    "build:frontend":  "npm --prefix src/frontend run build",
+                    "build:tauri":  "cd src/tauri \u0026\u0026 cargo tauri build",
+                    "test":  "npm --prefix src/frontend run test \u0026\u0026 npm --prefix src/tauri run test",
+                    "lint":  "npm --prefix src/frontend run lint",
+                    "tauri":  "tauri"
+                },
+    "devDependencies":  {
+                            "@tauri-apps/cli":  "^2.0.0",
+                            "concurrently":  "^8.2.2"
+                        },
+    "engines":  {
+                    "node":  "\u003e=20.0.0"
+                },
+    "packageManager":  "npm@10.8.0"
+}

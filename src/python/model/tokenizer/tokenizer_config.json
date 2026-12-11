@@ -1,0 +1,10 @@
+{
+  "_class_name": "CLIPTokenizer",
+  "_diffusers_version": "0.43.0",
+  "add_prefix_space": true,
+  "clean_up_tokenization_spaces": true,
+  "model_max_length": 77,
+  "pad_token": "!",
+  "tokenizer_class": "CLIPTokenizer",
+  "unk_token": "[UNK]"
+}
